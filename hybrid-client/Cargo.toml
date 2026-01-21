@@ -1,0 +1,16 @@
+[package]
+name = "hybrid-client"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+clap = { version = "4.5.4", features = ["derive"] }
+tokio = { version = "1.37.0", features = ["full"] }
+reqwest = { version = "0.12.3", features = ["json", "multipart", "stream"] }
+serde = { version = "1.0.197", features = ["derive"] }
+serde_json = "1.0.115"
+anyhow = "1.0.81"
+hybrid-crypto = { path = "../hybrid-crypto" }
+rpassword = "7.0"
+dirs = "5.0"
+hex = "0.4"

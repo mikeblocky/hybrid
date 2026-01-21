@@ -1,0 +1,7 @@
+[workspace]
+members = [
+    "hybrid-client",
+    "hybrid-server",
+    "hybrid-crypto", "hybrid-wasm",
+]
+resolver = "2"

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Crypto Transfer - Zero Trust</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+
+<body>
+    <div class="header">
+        <div class="logo">Hybrid Crypto <span class="zero-trust-badge">Zero-Trust</span></div>
+        <div class="status"><span class="status-dot"></span>Server Online • <span id="hc">0</span> Hybrid</div>
+    </div>
+
+    <div class="container">
+        <h1>Secure File Transfer</h1>
+        <p class="subtitle">Post-quantum cryptography for modern security</p>
+
+        <div class="row">
+            <div class="card">
+                <div class="card-title">1. Generate Secure Identity</div>
+                <label>Identity Name</label>
+                <input type="text" id="kg-name" placeholder="e.g., alice">
+
+                <label>Keystore Password (Required)</label>
+                <input type="password" id="kg-password" placeholder="Enter a strong password">
+
+                <button onclick="generateKeys()">Generate Encrypted Keystore</button>
+                <div class="output" id="kg-out">Files will be generated locally (WASM)...</div>
+
+                <div id="key-helper" class="hidden"
+                    style="margin-top: 15px; border-top: 1px solid #e1e1e1; padding-top: 15px;">
+                    <div id="key-download-area"></div>
+                    <p style="font-size: 11px; color: #86868b; margin-top: 8px;">
+                        <strong>Note:</strong> <br>
+                        1. Share your <code>.profile</code> (Public).<br>
+                        2. Keep your <code>.keystore</code> (Private) safe.<br>
+                        3. You need your password to use the keystore.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">2. Encrypt & Upload</div>
+
+                <div class="tabs">
+                    <div class="tab active" onclick="setUploadMode('text')">Text</div>
+                    <div class="tab" onclick="setUploadMode('file')">File</div>
+                </div>
+
+                <div id="upload-text-mode">
+                    <label>Content to Encrypt</label>
+                    <textarea id="up-content" rows="3" placeholder="Enter your secret message..."></textarea>
+                </div>
+
+                <div id="upload-file-mode" class="hidden">
+                    <div class="file-input" onclick="document.getElementById('up-file').click()">
+                        <input type="file" id="up-file" onchange="handleFileSelect(this)">
+                        <div class="file-input-text">Click to select a file</div>
+                        <div class="file-input-name" id="up-file-name"></div>
+                    </div>
+                </div>
+
+                <label>Recipient's Profile (.profile)</label>
+                <div class="file-input key-upload" onclick="document.getElementById('up-recipient-file').click()"
+                    id="up-recipient-zone">
+                    <input type="file" id="up-recipient-file" accept=".profile,.json"
+                        onchange="loadKeyFile(this, 'up-recipient')">
+                    <div class="file-input-text">Upload recipient.profile</div>
+                    <div class="file-input-name" id="up-recipient-name"></div>
+                </div>
+                <!-- Stores JSON content -->
+                <input type="hidden" id="up-recipient">
+
+                <label>Your Keystore (.keystore)</label>
+                <div class="file-input key-upload" onclick="document.getElementById('up-sender-file').click()"
+                    id="up-sender-zone">
+                    <input type="file" id="up-sender-file" accept=".keystore,.json"
+                        onchange="loadKeyFile(this, 'up-sender')">
+                    <div class="file-input-text">Upload your.keystore</div>
+                    <div class="file-input-name" id="up-sender-name"></div>
+                </div>
+                <input type="hidden" id="up-sender">
+
+                <label>Keystore Password</label>
+                <input type="password" id="up-password" placeholder="Password to unlock keystore">
+
+
+
+                <button onclick="encryptUpload()">Encrypt & Upload</button>
+                <div class="output" id="up-out"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">3. Download & Decrypt</div>
+
+                <label>File ID</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="dl-id" placeholder="Paste UUID..." style="flex:2;">
+                </div>
+
+                <label>Your Keystore (.keystore)</label>
+                <div class="file-input key-upload" onclick="document.getElementById('dl-receiver-file').click()"
+                    id="dl-receiver-zone">
+                    <input type="file" id="dl-receiver-file" accept=".keystore,.json"
+                        onchange="loadKeyFile(this, 'dl-receiver')">
+                    <div class="file-input-text">Upload your.keystore</div>
+                    <div class="file-input-name" id="dl-receiver-name"></div>
+                </div>
+                <input type="hidden" id="dl-receiver">
+
+                <label>Keystore Password</label>
+                <input type="password" id="dl-password" placeholder="Password to unlock keystore">
+
+                <label>Sender's Profile (.profile)</label>
+                <div class="file-input key-upload" onclick="document.getElementById('dl-sender-file').click()"
+                    id="dl-sender-zone">
+                    <input type="file" id="dl-sender-file" accept=".profile,.json"
+                        onchange="loadKeyFile(this, 'dl-sender')">
+                    <div class="file-input-text">Upload sender.profile</div>
+                    <div class="file-input-name" id="dl-sender-name"></div>
+                </div>
+                <input type="hidden" id="dl-sender">
+
+
+
+                <button onclick="downloadDecrypt()">Download & Decrypt</button>
+                <div class="output" id="dl-out"></div>
+                <div id="dl-benchmark" class="hidden"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Load App Logic -->
+    <script type="module" src="/assets/app.js"></script>
+</body>
+
+</html>
